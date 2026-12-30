@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    image: kike33/love-calculator:latest
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=cache
+    depends_on:
+      - cache
+    networks:
+      - love-net
+
+  cache:
+    image: redis:7-alpine
+    volumes:
+      - love-data:/data
+    networks:
+      - love-net
+
+volumes:
+  love-data:
+
+networks:
+  love-net:
+    driver: bridge

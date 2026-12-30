@@ -1,0 +1,6 @@
+venv/
+monolith/
+screenshots/
+.git/
+README.md
+compose.yaml

@@ -1,0 +1,4 @@
+venv/
+monolith/
+__pycache__/
+*.pyc
